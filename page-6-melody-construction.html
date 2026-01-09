@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 6 – Melody Construction | Muziclly</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-highlight: #ffffff;
+            --accent: #20c997; /* Teal/Green for Logic */
+            --safe-green: #40c057; /* Safe Zone */
+            --safe-bg: rgba(64, 192, 87, 0.1);
+            --danger-red: #fa5252; /* Danger Zone */
+            --danger-bg: rgba(250, 82, 82, 0.1);
+            --border-color: #333;
+            --white-key-def: #ffffff;
+            --black-key-def: #1a1a1a;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            padding-bottom: 50px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-highlight);
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Learning Goal */
+        .goal-box {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(rgba(32, 201, 151, 0.1), transparent);
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+            color: #fff;
+            font-weight: 500;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        /* Sections */
+        section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border: 1px solid #2a2a2a;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-highlight);
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #cccccc;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Section 2: Two Zone Visual */
+        .zone-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .zone-card {
+            padding: 20px 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .safe-zone {
+            background: var(--safe-bg);
+            border-color: var(--safe-green);
+        }
+
+        .danger-zone {
+            background: var(--danger-bg);
+            border-color: var(--danger-red);
+        }
+
+        .zone-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .zone-title {
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .zone-list {
+            list-style: none;
+            text-align: left;
+            font-size: 0.85rem;
+            color: #ddd;
+            padding-left: 5px;
+        }
+
+        .zone-list li {
+            margin-bottom: 5px;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .zone-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: inherit;
+        }
+
+        .safe-zone .zone-title { color: var(--safe-green); }
+        .danger-zone .zone-title { color: var(--danger-red); }
+
+        /* Section 3: Keyboard Diagram */
+        .keyboard-wrapper {
+            margin-top: 20px;
+            padding: 10px;
+            background: #111;
+            border-radius: 8px;
+        }
+
+        .keyboard {
+            position: relative;
+            display: flex;
+            height: 140px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .white-key {
+            flex: 1;
+            background: var(--white-key-def);
+            border: 1px solid #aaa;
+            border-top: none;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 0 0 4px 4px;
+            color: #333;
+            z-index: 1;
+        }
+
+        .white-key.safe-note {
+            background-color: var(--safe-green);
+            color: #000;
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.2);
+            border-color: #2b8a3e;
+        }
+
+        /* Styles for the Wrong Notes Section */
+        .white-key.inactive-note {
+            background-color: #444; /* Dark Grey for inactive */
+            color: #777;
+            border-color: #555;
+        }
+
+        .black-key {
+            position: absolute;
+            top: 0;
+            width: 8%;
+            height: 60%;
+            background: var(--black-key-def);
+            z-index: 10;
+            border-radius: 0 0 3px 3px;
+            border: 1px solid #333;
+            /* Flex for labels */
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 8px;
+            color: #fff;
+            font-size: 0.7rem;
+        }
+
+        .black-key.danger-note {
+            background: #222;
+            opacity: 0.8;
+            box-shadow: none;
+            color: transparent; /* Hide labels for correct example if any */
+        }
+
+        .black-key.wrong-note {
+            background: var(--danger-red);
+            opacity: 1;
+            color: #fff;
+            z-index: 20;
+            box-shadow: 0 0 10px rgba(250, 82, 82, 0.4);
+        }
+
+        /* Key Positioning */
+        .bk-1 { left: 10%; }
+        .bk-2 { left: 24.5%; }
+        .bk-3 { left: 53%; }
+        .bk-4 { left: 67.5%; }
+        .bk-5 { left: 81.5%; }
+
+        .diagram-caption {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Section 4: Melody Logic List */
+        .logic-list {
+            list-style: none;
+            counter-reset: logic-counter;
+        }
+
+        .logic-list li {
+            position: relative;
+            padding-left: 45px;
+            margin-bottom: 20px;
+            color: #ddd;
+            font-size: 1.05rem;
+        }
+
+        .logic-list li::before {
+            counter-increment: logic-counter;
+            content: counter(logic-counter);
+            position: absolute;
+            left: 0;
+            top: -2px;
+            width: 30px;
+            height: 30px;
+            background: #333;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Confidence & Transition */
+        .confidence-box {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #333;
+        }
+
+        .confidence-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .transition-line {
+            font-style: italic;
+            color: var(--accent);
+            font-weight: 500;
+            padding: 15px;
+            background: rgba(32, 201, 151, 0.05);
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        .comparison-text {
+            text-align: center; 
+            margin-top: 15px; 
+            font-weight: bold; 
+            color: #fff;
+            padding-top: 10px;
+            border-top: 1px solid #333;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 450px) {
+            h1 { font-size: 1.4rem; }
+            .zone-container { grid-template-columns: 1fr; }
+            .zone-card { padding: 15px; }
+            .keyboard { height: 120px; }
+            .white-key { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <h1>Level 6: Melody Construction</h1>
+            <div class="subtitle">Safe Notes vs Danger Notes</div>
+        </header>
+
+        <!-- Learning Goal -->
+        <div class="goal-box">
+            “Why do some notes always sound good and others sound wrong?”
+        </div>
+
+        <!-- Section 1: Core Truth -->
+        <section>
+            <h2>The Secret</h2>
+            <p>Wrong notes don’t sound bad by accident or bad luck.</p>
+            <p>They sound bad simply because they are <strong>outside the scale</strong>. If you step outside the lines, the music breaks.</p>
+        </section>
+
+        <!-- Section 2: Two Zone Visual -->
+        <section>
+            <h2>The Two Zones</h2>
+            <div class="zone-container">
+                
+                <!-- Safe Zone -->
+                <div class="zone-card safe-zone">
+                    <span class="zone-icon">🛡️</span>
+                    <span class="zone-title">SAFE ZONE</span>
+                    <ul class="zone-list">
+                        <li>Notes inside the scale</li>
+                        <li>Always sound musical</li>
+                        <li>No fear</li>
+                        <li>No mistakes</li>
+                    </ul>
+                </div>
+
+                <!-- Danger Zone -->
+                <div class="zone-card danger-zone">
+                    <span class="zone-icon">⚠️</span>
+                    <span class="zone-title">DANGER ZONE</span>
+                    <ul class="zone-list">
+                        <li>Notes outside the scale</li>
+                        <li>Sound unstable</li>
+                        <li>Create tension</li>
+                        <li>Need control</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: Visual Proof (Correct Example) -->
+        <section>
+            <h2>Visual Proof</h2>
+            <p>Here is an example using the C Major Scale. The <strong>Green</strong> keys are your playground. The <strong>Dark Grey</strong> keys are off-limits for now.</p>
+            
+            <div class="keyboard-wrapper">
+                <div class="keyboard">
+                    <!-- White Keys (Safe/Green for C Major) -->
+                    <div class="white-key safe-note">C</div>
+                    <div class="white-key safe-note">D</div>
+                    <div class="white-key safe-note">E</div>
+                    <div class="white-key safe-note">F</div>
+                    <div class="white-key safe-note">G</div>
+                    <div class="white-key safe-note">A</div>
+                    <div class="white-key safe-note">B</div>
+
+                    <!-- Black Keys (Danger/Grey for C Major) -->
+                    <div class="black-key danger-note bk-1"></div>
+                    <div class="black-key danger-note bk-2"></div>
+                    <div class="black-key danger-note bk-3"></div>
+                    <div class="black-key danger-note bk-4"></div>
+                    <div class="black-key danger-note bk-5"></div>
+                </div>
+            </div>
+            
+            <div class="diagram-caption">
+                “If you stay inside these notes, melody cannot fail.”
+            </div>
+        </section>
+
+        <!-- NEW SECTION: Wrong Notes Example -->
+        <section style="border-left: 4px solid var(--danger-red);">
+            <h2 style="color: var(--danger-red); border-left: none; padding-left: 0;">Wrong Notes Example</h2>
+            <p>Now let’s intentionally break the rule.</p>
+            
+            <div class="keyboard-wrapper" style="border: 1px solid var(--danger-red); background: #1a0a0a;">
+                <div class="keyboard">
+                    <!-- White Keys (Inactive/Grey) -->
+                    <div class="white-key inactive-note">C</div>
+                    <div class="white-key inactive-note">D</div>
+                    <div class="white-key inactive-note">E</div>
+                    <div class="white-key inactive-note">F</div>
+                    <div class="white-key inactive-note">G</div>
+                    <div class="white-key inactive-note">A</div>
+                    <div class="white-key inactive-note">B</div>
+
+                    <!-- Black Keys (Highlighted Red/Wrong) -->
+                    <div class="black-key wrong-note bk-1">C#</div>
+                    <div class="black-key wrong-note bk-2">D#</div>
+                    <div class="black-key wrong-note bk-3">F#</div>
+                    <div class="black-key wrong-note bk-4">G#</div>
+                    <div class="black-key wrong-note bk-5">A#</div>
+                </div>
+            </div>
+
+            <div class="diagram-caption" style="color: var(--danger-red);">
+                These red notes do NOT belong to C Major.<br>
+                When you hit them randomly, your ear feels tension.<br>
+                This is why melodies sound ‘wrong’.
+            </div>
+
+            <div class="comparison-text">
+                Same instrument. Same player. Different note choice.
+            </div>
+        </section>
+
+        <!-- Section 4: Melody Logic -->
+        <section>
+            <h2>Melody Rules</h2>
+            <ol class="logic-list">
+                <li><strong>Find the scale</strong> (using the funnel method).</li>
+                <li><strong>Use only scale notes.</strong> Do not touch the danger notes.</li>
+                <li><strong>Move step by step.</strong> Small jumps sound natural and singable.</li>
+                <li><strong>Repeat important notes.</strong> Repetition creates catchiness.</li>
+                <li><strong>Create emotion safely.</strong> You can play with confidence because you are safe.</li>
+            </ol>
+        </section>
+
+        <!-- Section 5: Confidence Statement -->
+        <section class="confidence-box">
+            <div class="confidence-text">
+                “Melody is not talent.<br>
+                It is permission.”
+            </div>
+            <div class="transition-line">
+                “Now that melody is clear, chords will finally make sense.”
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

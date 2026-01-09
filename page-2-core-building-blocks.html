@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 2 – Core Building Blocks | Muziclly</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --accent-melody: #4dabf7; /* Blue */
+            --accent-rhythm: #69db7c; /* Green */
+            --accent-harmony: #da77f2; /* Purple */
+            --border-color: #333;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            padding-bottom: 50px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Sections */
+        section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #2a2a2a;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #cccccc;
+            font-size: 1rem;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Visuals Base */
+        .visual-container {
+            background: #181818;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100px;
+        }
+
+        /* Melody Visual: Moving Dots */
+        .melody-visual {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .melody-dot {
+            width: 14px;
+            height: 14px;
+            background-color: var(--accent-melody);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        /* Creating a "tune" shape */
+        .melody-dot:nth-child(1) { top: 10px; opacity: 0.6; }
+        .melody-dot:nth-child(2) { top: 0px; opacity: 0.8; }
+        .melody-dot:nth-child(3) { top: -15px; opacity: 1; box-shadow: 0 0 10px rgba(77, 171, 247, 0.4); }
+        .melody-dot:nth-child(4) { top: -5px; opacity: 0.8; }
+        .melody-dot:nth-child(5) { top: 15px; opacity: 0.6; }
+
+        /* Rhythm Visual: Pulse Blocks */
+        .rhythm-visual {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .beat-block {
+            width: 40px;
+            height: 10px;
+            background-color: var(--accent-rhythm);
+            border-radius: 2px;
+            opacity: 0.4;
+        }
+
+        .beat-block.strong {
+            height: 20px;
+            opacity: 1;
+            box-shadow: 0 0 10px rgba(105, 219, 124, 0.3);
+        }
+
+        /* Harmony Visual: Stacked Layers */
+        .harmony-visual {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .harmony-layer {
+            width: 120px;
+            height: 18px;
+            background-color: var(--accent-harmony);
+            border-radius: 4px;
+            opacity: 0.3;
+        }
+
+        .harmony-layer.top {
+            opacity: 0.9;
+            width: 120px;
+            box-shadow: 0 0 10px rgba(218, 119, 242, 0.3);
+        }
+
+        .harmony-layer.mid { opacity: 0.6; }
+        .harmony-layer.base { opacity: 0.3; }
+
+        /* Rule Box */
+        .rule-box {
+            border: 2px solid #fff;
+            background: transparent;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .rule-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            line-height: 1.8;
+            color: #fff;
+        }
+
+        .highlight {
+            color: var(--accent-melody);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 400px) {
+            h1 { font-size: 1.4rem; }
+            section { padding: 20px; }
+            .visual-container { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <h1>LEVEL 2: Core Building Blocks</h1>
+            <div class="subtitle">Every song is built from just three things</div>
+        </header>
+
+        <!-- Section 1: Overview -->
+        <section>
+            <h2>The Secret Code</h2>
+            <p>Music can feel overwhelming because there are thousands of songs. But here is the secret: Every single song uses the same three elements.</p>
+            <p>Whether it is Mozart or modern Pop, these three ingredients repeat everywhere. Understanding them removes the confusion instantly.</p>
+        </section>
+
+        <!-- Section 2: Melody -->
+        <section style="border-left: 4px solid var(--accent-melody);">
+            <h2 style="color: var(--accent-melody);">1. Melody</h2>
+            <p>Melody is the "story" of the song. It is the part you hum, whistle, or sing in the shower.</p>
+            <p>Technically, melody is just single notes played one after another. It always comes first.</p>
+            
+            <div class="visual-container">
+                <div class="melody-visual">
+                    <!-- Single notes in sequence, moving up and down -->
+                    <div class="melody-dot"></div>
+                    <div class="melody-dot"></div>
+                    <div class="melody-dot"></div>
+                    <div class="melody-dot"></div>
+                    <div class="melody-dot"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Rhythm -->
+        <section style="border-left: 4px solid var(--accent-rhythm);">
+            <h2 style="color: var(--accent-rhythm);">2. Rhythm</h2>
+            <p>Rhythm is the heartbeat. It controls the timing—how fast or slow the music moves.</p>
+            <p>Without rhythm, melody has no shape. It is the engine that drives the song forward.</p>
+
+            <div class="visual-container">
+                <div class="rhythm-visual">
+                    <!-- Pulse visualization -->
+                    <div class="beat-block strong"></div>
+                    <div class="beat-block"></div>
+                    <div class="beat-block"></div>
+                    <div class="beat-block strong"></div>
+                    <div class="beat-block"></div>
+                    <div class="beat-block"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Harmony -->
+        <section style="border-left: 4px solid var(--accent-harmony);">
+            <h2 style="color: var(--accent-harmony);">3. Harmony</h2>
+            <p>Harmony provides the atmosphere. It supports the melody from underneath, giving it emotion and depth.</p>
+            <p>This is where "chords" live. We don't need the details yet, just know that harmony is the foundation holding the melody up.</p>
+
+            <div class="visual-container">
+                <div class="harmony-visual">
+                    <!-- Stacked layers representing support -->
+                    <div class="harmony-layer top"></div>
+                    <div class="harmony-layer mid"></div>
+                    <div class="harmony-layer base"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Rule Box -->
+        <section class="rule-box">
+            <div class="rule-text">
+                <span class="highlight">Melody</span> comes first.<br>
+                Rhythm supports melody.<br>
+                Harmony supports melody.
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level 7 – The Chord System | Muziclly</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-highlight: #ffffff;
+            --accent: #a5d8ff; /* Soft Blue for System/Structure */
+            --major-color: #ffd43b; /* Gold */
+            --minor-color: #748ffc; /* Blue */
+            --safe-green: #40c057;
+            --danger-red: #fa5252;
+            --border-color: #333;
+            --white-key-def: #ffffff;
+            --black-key-def: #1a1a1a;
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            padding-bottom: 50px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-highlight);
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border: 1px solid #2a2a2a;
+        }
+
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-highlight);
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #cccccc;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Formula Boxes */
+        .formula-box {
+            background: #111;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #333;
+        }
+
+        .formula-title {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .formula-display {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 5px;
+            word-spacing: 2px;
+        }
+
+        .roman-numerals {
+            color: #888;
+            font-family: serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+        }
+
+        /* Major Styling */
+        .major-style { border-color: var(--major-color); }
+        .major-style .formula-title { color: var(--major-color); }
+
+        /* Minor Styling */
+        .minor-style { border-color: var(--minor-color); }
+        .minor-style .formula-title { color: var(--minor-color); }
+
+        /* Chord Lists */
+        .chord-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .chord-item {
+            background: #252525;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .chord-roman { color: var(--accent); font-weight: bold; }
+        .chord-name { color: #fff; }
+
+        /* Keyboard Diagrams */
+        .keyboard-wrapper {
+            margin-top: 20px;
+            padding: 10px;
+            background: #111;
+            border-radius: 8px;
+        }
+
+        .keyboard {
+            position: relative;
+            display: flex;
+            height: 140px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .white-key {
+            flex: 1;
+            background: var(--white-key-def);
+            border: 1px solid #aaa;
+            border-top: none;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 10px;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 0 0 4px 4px;
+            color: #333;
+            z-index: 1;
+        }
+
+        .black-key {
+            position: absolute;
+            top: 0;
+            width: 8%;
+            height: 60%;
+            background: var(--black-key-def);
+            z-index: 10;
+            border-radius: 0 0 3px 3px;
+            border: 1px solid #333;
+        }
+
+        /* Key Positioning */
+        .bk-1 { left: 10%; }
+        .bk-2 { left: 24.5%; }
+        .bk-3 { left: 53%; }
+        .bk-4 { left: 67.5%; }
+        .bk-5 { left: 81.5%; }
+
+        /* Right Example Colors */
+        .right-key-white {
+            background-color: var(--safe-green);
+            border-color: #2b8a3e;
+            box-shadow: inset 0 -5px 10px rgba(0,0,0,0.2);
+            color: #000;
+        }
+        
+        /* Wrong Example Colors */
+        .wrong-key-white {
+            background-color: #444;
+            color: #777;
+            border-color: #555;
+        }
+        
+        .wrong-key-black {
+            background-color: var(--danger-red);
+            box-shadow: 0 0 10px rgba(250, 82, 82, 0.4);
+        }
+
+        .caption {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #aaa;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .comparison-table td {
+            padding: 12px;
+            border-bottom: 1px solid #333;
+            width: 50%;
+            vertical-align: top;
+        }
+
+        .col-right { border-right: 1px solid #333; color: var(--safe-green); }
+        .col-wrong { color: var(--danger-red); }
+        
+        .icon { margin-right: 8px; font-weight: bold; }
+
+        /* Golden Rule */
+        .golden-rule {
+            background: linear-gradient(135deg, rgba(165, 216, 255, 0.1), rgba(165, 216, 255, 0.05));
+            border: 2px solid var(--accent);
+            text-align: center;
+            padding: 25px;
+        }
+
+        .rule-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 450px) {
+            h1 { font-size: 1.4rem; }
+            .formula-display { font-size: 0.9rem; word-spacing: 1px; }
+            .roman-numerals { font-size: 1rem; }
+            .keyboard { height: 120px; }
+            .chord-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- Header -->
+        <header>
+            <h1>Level 7: The Chord System</h1>
+            <div class="subtitle">Families Inside the Scale</div>
+        </header>
+
+        <!-- Section 1: Simple Explanation -->
+        <section>
+            <h2>The Secret Code</h2>
+            <p>Chords are not random shapes you have to memorize individually. They are built by stacking notes from the scale.</p>
+            <p>If you know the scale, you already know the chords. They are a family.</p>
+        </section>
+
+        <!-- Section 2: Chord Quality Formulas -->
+        <section>
+            <h2>Chord Quality Formula</h2>
+            <p>Every scale automatically decides the type of chords. You never guess chords. You <strong>APPLY</strong> the formula.</p>
+
+            <!-- 2A Major -->
+            <div class="formula-box major-style">
+                <span class="formula-title">Major Scale Formula</span>
+                <div class="formula-display">Major – Minor – Minor – Major – Major – Minor – Dim</div>
+                <div class="roman-numerals">I – ii – iii – IV – V – vi – vii°</div>
+            </div>
+            <p style="font-size: 0.9rem; color: #888; margin-top:-10px; margin-bottom: 25px;">In ANY major scale, this order NEVER changes.</p>
+
+            <!-- 2B Minor -->
+            <div class="formula-box minor-style">
+                <span class="formula-title">Minor Scale Formula</span>
+                <div class="formula-display">Minor – Dim – Major – Minor – Minor – Major – Major</div>
+                <div class="roman-numerals">i – ii° – III – iv – v – VI – VII</div>
+            </div>
+            <p style="font-size: 0.9rem; color: #888; margin-top:-10px;">In ANY minor scale, this order NEVER changes.</p>
+        </section>
+
+        <!-- Section 3: Right Example -->
+        <section>
+            <h2 style="color: var(--safe-green); border-color: var(--safe-green);">Right Example</h2>
+            <p>Let's look at the <strong>C Major Scale</strong> (C D E F G A B). Applying the Major Formula:</p>
+
+            <div class="chord-list">
+                <div class="chord-item"><span class="chord-roman">I</span> <span class="chord-name">C Major</span></div>
+                <div class="chord-item"><span class="chord-roman">ii</span> <span class="chord-name">D Minor</span></div>
+                <div class="chord-item"><span class="chord-roman">iii</span> <span class="chord-name">E Minor</span></div>
+                <div class="chord-item"><span class="chord-roman">IV</span> <span class="chord-name">F Major</span></div>
+                <div class="chord-item"><span class="chord-roman">V</span> <span class="chord-name">G Major</span></div>
+                <div class="chord-item"><span class="chord-roman">vi</span> <span class="chord-name">A Minor</span></div>
+                <div class="chord-item"><span class="chord-roman">vii°</span> <span class="chord-name">B Diminished</span></div>
+            </div>
+
+            <div class="keyboard-wrapper">
+                <div class="keyboard">
+                    <!-- White keys GREEN (Safe Scale Notes) -->
+                    <div class="white-key right-key-white">C</div>
+                    <div class="white-key right-key-white">D</div>
+                    <div class="white-key right-key-white">E</div>
+                    <div class="white-key right-key-white">F</div>
+                    <div class="white-key right-key-white">G</div>
+                    <div class="white-key right-key-white">A</div>
+                    <div class="white-key right-key-white">B</div>
+                    
+                    <!-- Black keys standard (Inactive) -->
+                    <div class="black-key bk-1"></div>
+                    <div class="black-key bk-2"></div>
+                    <div class="black-key bk-3"></div>
+                    <div class="black-key bk-4"></div>
+                    <div class="black-key bk-5"></div>
+                </div>
+            </div>
+            <div class="caption">“These chords work because they follow the formula.”</div>
+        </section>
+
+        <!-- Section 4: Wrong Example -->
+        <section>
+            <h2 style="color: var(--danger-red); border-color: var(--danger-red);">Wrong Example</h2>
+            <p>Let’s break the rule intentionally. If we try to use chords like C# Major, D# Minor, or F# Major:</p>
+
+            <div class="keyboard-wrapper" style="border-color: var(--danger-red);">
+                <div class="keyboard">
+                    <!-- White keys GREY (Inactive) -->
+                    <div class="white-key wrong-key-white">C</div>
+                    <div class="white-key wrong-key-white">D</div>
+                    <div class="white-key wrong-key-white">E</div>
+                    <div class="white-key wrong-key-white">F</div>
+                    <div class="white-key wrong-key-white">G</div>
+                    <div class="white-key wrong-key-white">A</div>
+                    <div class="white-key wrong-key-white">B</div>
+                    
+                    <!-- Black keys RED (Wrong/Outside Scale) -->
+                    <div class="black-key wrong-key-black bk-1"></div>
+                    <div class="black-key wrong-key-black bk-2"></div>
+                    <div class="black-key wrong-key-black bk-3"></div>
+                    <div class="black-key wrong-key-black bk-4"></div>
+                    <div class="black-key wrong-key-black bk-5"></div>
+                </div>
+            </div>
+            <div class="caption" style="color: var(--danger-red);">“These chords break the scale formula. That’s why they sound wrong.”</div>
+        </section>
+
+        <!-- Section 5: Comparison -->
+        <section>
+            <h2>Comparison</h2>
+            <table class="comparison-table">
+                <tr>
+                    <td class="col-right">
+                        <span class="icon">✔</span> Inside scale<br>
+                        <span class="icon">✔</span> Formula followed<br>
+                        <span class="icon">✔</span> Stable sound
+                    </td>
+                    <td class="col-wrong">
+                        <span class="icon">✘</span> Outside scale<br>
+                        <span class="icon">✘</span> Formula broken<br>
+                        <span class="icon">✘</span> Unstable sound
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Section 6: Golden Rule -->
+        <section class="golden-rule">
+            <div class="rule-text">
+                “Find the scale → Apply the formula → Music works.<br>
+                Skip the formula → Music fails.”
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>

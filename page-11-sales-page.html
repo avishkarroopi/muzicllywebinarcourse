@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muziclly Learning Path</title>
+    <style>
+        /* CORE PAGE STYLING */
+        body {
+            margin: 0;
+            padding: 40px 20px 80px;
+            font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top, #1e293b, #0f172a);
+            color: #ffffff;
+            text-align: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+        }
+
+        /* HEADER */
+        .header {
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+            color: #f1f5f9;
+        }
+
+        .header p {
+            font-size: 15px;
+            margin: 0;
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        /* LEVEL CARD (IMAGE CONTAINER) */
+        .level-card {
+            /* FORCE SQUARE FRAME */
+            aspect-ratio: 1 / 1;
+            width: 100%;
+            position: relative;
+            
+            /* FRAME STYLING */
+            background: #020617; /* Dark background for letterboxing */
+            border-radius: 16px;
+            overflow: hidden;
+            
+            /* CENTERING */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .level-card img {
+            /* FILL CONTAINER BUT MAINTAIN ASPECT RATIO */
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Full visibility, no cropping */
+            display: block;
+        }
+
+        /* --- VISUAL STATE SYSTEM --- */
+
+        /* STATE: INACTIVE */
+        .level-card.inactive {
+            filter: grayscale(100%);
+            opacity: 0.4;
+            transform: scale(0.95);
+            border: 1px solid #334155; /* Subtle border when inactive */
+        }
+
+        /* STATE: ACTIVE */
+        .level-card.active {
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1.03);
+            border: 3px solid #d4af37; /* Gold border */
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3); /* Soft gold glow */
+            z-index: 5;
+        }
+
+        /* DIVIDER */
+        .divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #d4af37, transparent);
+            margin: 10px 0;
+            opacity: 0.7;
+        }
+
+        /* FOUNDER MENTORSHIP (EXCEPTION - ALWAYS ACTIVE) */
+        .founder-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .founder-card {
+            /* FORCE SQUARE FRAME */
+            aspect-ratio: 1 / 1;
+            width: 100%;
+            background: #020617;
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            /* ALWAYS HIGHLIGHTED */
+            border: 3px solid #d4af37;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+            filter: grayscale(0%);
+            opacity: 1;
+            transform: scale(1);
+            transition: transform 0.3s ease;
+        }
+
+        .founder-card:hover {
+            transform: scale(1.02);
+        }
+
+        .founder-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .founder-caption {
+            margin-top: 15px;
+            font-size: 14px;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- HEADER -->
+        <div class="header">
+            <h1>🎵 Muziclly Learning Path</h1>
+            <p>One clear path. One level at a time. No confusion.</p>
+        </div>
+
+        <!-- 1. BASIC LEVEL (Default Active) -->
+        <div class="level-card active" onclick="focusLevel(this)">
+            <img src="assets/basic-level.png" alt="Basic Level">
+        </div>
+
+        <!-- 2. INTERMEDIATE LEVEL -->
+        <div class="level-card inactive" onclick="focusLevel(this)">
+            <img src="assets/intermediate-level.png" alt="Intermediate Level">
+        </div>
+
+        <!-- 3. ADVANCED LEVEL -->
+        <div class="level-card inactive" onclick="focusLevel(this)">
+            <img src="assets/advanced-level.png" alt="Advanced Level">
+        </div>
+
+        <!-- 4. EXPERT LEVEL -->
+        <div class="level-card inactive" onclick="focusLevel(this)">
+            <img src="assets/expert-level.png" alt="Expert Level">
+        </div>
+
+        <!-- 5. TEACHER TRAINING -->
+        <div class="level-card inactive" onclick="focusLevel(this)">
+            <img src="assets/teacher-training.png" alt="Teacher Training">
+        </div>
+
+        <!-- DIVIDER -->
+        <div class="divider"></div>
+
+        <!-- FOUNDER MENTORSHIP (Always Active) -->
+        <div class="founder-wrapper">
+            <div class="founder-card">
+                <img src="assets/founder-mentorship.png" alt="Founder Mentorship">
+            </div>
+            <div class="founder-caption">Optional 1-on-1 Founder Mentorship</div>
+        </div>
+
+    </div>
+
+    <script>
+        /**
+         * VISUAL FOCUS SYSTEM
+         * Handles the single-highlight logic for the learning levels.
+         * Founder card is excluded from this logic (always active).
+         */
+        function focusLevel(selectedCard) {
+            // 1. Get all main level cards
+            const allLevels = document.querySelectorAll('.level-card');
+
+            // 2. Loop through all cards to reset them to 'inactive' state
+            allLevels.forEach(card => {
+                card.classList.remove('active');
+                card.classList.add('inactive');
+            });
+
+            // 3. Set the clicked card to 'active' state
+            selectedCard.classList.remove('inactive');
+            selectedCard.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
