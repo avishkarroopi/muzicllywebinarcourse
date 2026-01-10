@@ -52,7 +52,7 @@
             position: relative;
             
             /* FRAME STYLING */
-            background: #020617; /* Dark background for letterboxing */
+            background: #020617; /* Dark background */
             border-radius: 16px;
             overflow: hidden;
             
@@ -80,7 +80,7 @@
             filter: grayscale(100%);
             opacity: 0.4;
             transform: scale(0.95);
-            border: 1px solid #334155; /* Subtle border when inactive */
+            border: 1px solid #334155;
         }
 
         /* STATE: ACTIVE */
@@ -91,6 +91,42 @@
             border: 3px solid #d4af37; /* Gold border */
             box-shadow: 0 0 30px rgba(212, 175, 55, 0.3); /* Soft gold glow */
             z-index: 5;
+        }
+
+        /* --- URGENCY TIMER STYLING --- */
+        .timer-badge {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            
+            background: rgba(0, 0, 0, 0.9);
+            color: #ff4d4d; /* Urgency Red */
+            border: 1px solid #ff4d4d;
+            
+            padding: 8px 20px;
+            border-radius: 50px;
+            
+            font-family: monospace;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            
+            display: none; /* Hidden by default */
+            z-index: 20;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            white-space: nowrap;
+        }
+
+        /* Show timer ONLY inside active card */
+        .level-card.active .timer-badge {
+            display: block;
+            animation: pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop-in {
+            0% { transform: translateX(-50%) scale(0.5); opacity: 0; }
+            100% { transform: translateX(-50%) scale(1); opacity: 1; }
         }
 
         /* DIVIDER */
@@ -163,26 +199,31 @@
         <!-- 1. BASIC LEVEL (Default Active) -->
         <div class="level-card active" onclick="focusLevel(this)">
             <img src="assets/basic-level.png" alt="Basic Level">
+            <div class="timer-badge">OFFER ENDS: <span class="time-display">05:00</span></div>
         </div>
 
         <!-- 2. INTERMEDIATE LEVEL -->
         <div class="level-card inactive" onclick="focusLevel(this)">
             <img src="assets/intermediate-level.png" alt="Intermediate Level">
+            <div class="timer-badge">OFFER ENDS: <span class="time-display">05:00</span></div>
         </div>
 
         <!-- 3. ADVANCED LEVEL -->
         <div class="level-card inactive" onclick="focusLevel(this)">
             <img src="assets/advanced-level.png" alt="Advanced Level">
+            <div class="timer-badge">OFFER ENDS: <span class="time-display">05:00</span></div>
         </div>
 
         <!-- 4. EXPERT LEVEL -->
         <div class="level-card inactive" onclick="focusLevel(this)">
             <img src="assets/expert-level.png" alt="Expert Level">
+            <div class="timer-badge">OFFER ENDS: <span class="time-display">05:00</span></div>
         </div>
 
         <!-- 5. TEACHER TRAINING -->
         <div class="level-card inactive" onclick="focusLevel(this)">
             <img src="assets/teacher-training.png" alt="Teacher Training">
+            <div class="timer-badge">OFFER ENDS: <span class="time-display">05:00</span></div>
         </div>
 
         <!-- DIVIDER -->
@@ -200,25 +241,82 @@
 
     <script>
         /**
-         * VISUAL FOCUS SYSTEM
-         * Handles the single-highlight logic for the learning levels.
-         * Founder card is excluded from this logic (always active).
+         * VISUAL FOCUS SYSTEM & VISIBLE TIMER LOGIC
          */
-        function focusLevel(selectedCard) {
-            // 1. Get all main level cards
-            const allLevels = document.querySelectorAll('.level-card');
+        
+        let activeInterval = null; // Stores the countdown interval ID
+        let activeTimeout = null;  // Stores the 5-minute timeout ID
+        
+        const MINUTES = 5;
+        const TOTAL_SECONDS = MINUTES * 60; 
 
-            // 2. Loop through all cards to reset them to 'inactive' state
+        function focusLevel(selectedCard) {
+            // 1. Reset everything (timers & intervals)
+            resetAllTimers();
+
+            // 2. Visual: Set all to inactive, set clicked to active
+            const allLevels = document.querySelectorAll('.level-card');
             allLevels.forEach(card => {
                 card.classList.remove('active');
                 card.classList.add('inactive');
             });
-
-            // 3. Set the clicked card to 'active' state
             selectedCard.classList.remove('inactive');
             selectedCard.classList.add('active');
+
+            // 3. Find the timer span inside the selected card
+            const timerSpan = selectedCard.querySelector('.time-display');
+            if (timerSpan) {
+                startCountdown(timerSpan, selectedCard);
+            }
+        }
+
+        function startCountdown(displayElement, cardElement) {
+            let timer = TOTAL_SECONDS;
+            
+            // Function to format time as MM:SS
+            function updateDisplay() {
+                let minutes = parseInt(timer / 60, 10);
+                let seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                displayElement.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    // Time is up!
+                    clearInterval(activeInterval);
+                    // Dim the card
+                    cardElement.classList.remove('active');
+                    cardElement.classList.add('inactive');
+                }
+            }
+
+            // Run once immediately so we don't wait 1 second
+            updateDisplay();
+            
+            // Start interval
+            activeInterval = setInterval(updateDisplay, 1000);
+        }
+
+        function resetAllTimers() {
+            if (activeInterval) clearInterval(activeInterval);
+            if (activeTimeout) clearTimeout(activeTimeout);
+            
+            // Reset text to 05:00 for aesthetic reasons (though it updates instantly on click)
+            document.querySelectorAll('.time-display').forEach(el => el.textContent = "05:00");
+        }
+
+        // Initialize the timer for the default active card on load
+        window.onload = function() {
+            const activeCard = document.querySelector('.level-card.active');
+            if(activeCard) {
+                focusLevel(activeCard);
+            }
         }
     </script>
 
 </body>
 </html>
+
+
